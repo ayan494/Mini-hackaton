@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SociaLite - Mini Social Media App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="auth-view" class="auth-container">
+        <section id="login-section" class="auth-box">
+            <h2 class="auth-title">Welcome Back! 👋</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="auth-button">Log In</button>
+            </form>
+            <p>Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+            <p id="login-error" class="error-message"></p>
+        </section>
+
+        <section id="signup-section" class="auth-box hidden">
+            <h2 class="auth-title">Join SociaLite! ✨</h2>
+            <form id="signup-form">
+                <input type="text" id="signup-name" placeholder="Name" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password (min 6 chars)" required minlength="6">
+                <button type="submit" class="auth-button">Sign Up</button>
+            </form>
+            <p>Already have an account? <a href="#" id="show-login">Log In</a></p>
+            <p id="signup-error" class="error-message"></p>
+        </section>
+    </main>
+
+    <div id="feed-view" class="hidden">
+        
+        <header id="main-header" class="sticky-header">
+            <div class="header-left">
+                <h1>Social Lite</h1>
+                <span id="welcome-message" class="welcome-text"></span>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search posts...">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="logout-button" class="icon-button"><i class="fas fa-sign-out-alt"></i></button>
+                <button id="toggle-theme" class="icon-button"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div class="container">
+            <aside class="sidebar">
+                
+                <section class="card post-create-card">
+                    <h3>✍ Create Post</h3>
+                    <form id="post-form">
+                        <textarea id="post-text" placeholder="What's on your mind?..." rows="4" required></textarea>
+                        <input type="url" id="post-image-url" placeholder="Optional Image URL (e.g., https://example.com/image.jpg)">
+                        
+                        <div class="emoji-picker">
+                            <span class="emoji-option" data-emoji="😊">😊</span>
+                            <span class="emoji-option" data-emoji="😂">😂</span>
+                            <span class="emoji-option" data-emoji="🔥">🔥</span>
+                            <span class="emoji-option" data-emoji="💡">💡</span>
+                            <span class="emoji-option" data-emoji="🤯">🤯</span>
+                        </div>
+
+                        <button type="submit" class="post-button">Post <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </section>
+
+                <section class="card controls-card">
+                    <h3>🎛️ Sort & Filter</h3>
+                    <div class="control-group">
+                        <button class="control-button active" data-sort="latest" id="sort-latest">Latest First</button>
+                        <button class="control-button" data-sort="oldest" id="sort-oldest">Oldest First</button>
+                        <button class="control-button" data-sort="most-liked" id="sort-most-liked">Most Liked</button>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="feed-content">
+                <h2 class="feed-title">Latest Posts</h2>
+                <div id="posts-container" class="posts-container">
+                    </div>
+                <p id="no-posts-message" class="info-message hidden">No posts found. Be the first to post!</p>
+            </main>
+        </div>
+    </div>
+    
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content card">
+            <h3>Edit Post</h3>
+            <form id="edit-form">
+                <textarea id="edit-text" rows="5" required></textarea>
+                <input type="url" id="edit-image-url" placeholder="Optional Image URL">
+                <div class="modal-actions">
+                    <button type="submit" class="post-button save-button">Save Changes</button>
+                    <button type="button" class="post-button cancel-button" id="close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>

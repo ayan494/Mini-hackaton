@@ -1,0 +1,614 @@
+/* ==================================== */
+/* 0. BASE STYLES & VARIABLES */
+/* ==================================== */
+:root {
+    /* Light Mode Variables */
+    --clr-primary: #007bff;
+    --clr-primary-hover: #0056b3;
+    --clr-bg-main: #f4f7f9;
+    --clr-bg-card: #ffffff;
+    --clr-text-main: #333;
+    --clr-text-secondary: #666;
+    --clr-border: #e0e0e0;
+    --clr-shadow: rgba(0, 0, 0, 0.08);
+    --clr-like-active: #ff4757;
+    --clr-reaction-bg: #f0f2f5;
+    --font-family-main: 'Poppins', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --clr-primary: #4a90e2;
+    --clr-primary-hover: #357bd1;
+    --clr-bg-main: #121212;
+    --clr-bg-card: #1e1e1e;
+    --clr-text-main: #f0f0f0;
+    --clr-text-secondary: #b0b0b0;
+    --clr-border: #333;
+    --clr-shadow: rgba(255, 255, 255, 0.05);
+    --clr-like-active: #ff6b81;
+    --clr-reaction-bg: #2a2a2a;
+}
+
+/* Base Reset and Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-main);
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    line-height: 1.6;
+}
+
+/* Headings and Links */
+h1, h2, h3 {
+    color: var(--clr-text-main);
+}
+
+a {
+    color: var(--clr-primary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--clr-primary-hover);
+}
+
+/* ==================================== */
+/* 1. AUTHENTICATION (Login/Signup) */
+/* ==================================== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-box {
+    background-color: var(--clr-bg-card);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--clr-shadow);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.auth-title {
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-box input {
+    padding: 12px;
+    border: 1px solid var(--clr-border);
+    border-radius: 8px;
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    transition: border-color var(--transition-speed);
+}
+
+.auth-box input:focus {
+    border-color: var(--clr-primary);
+    outline: none;
+}
+
+.auth-button {
+    background-color: var(--clr-primary);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform 0.1s ease;
+}
+
+.auth-button:hover {
+    background-color: var(--clr-primary-hover);
+    transform: translateY(-1px);
+}
+
+.error-message {
+    color: var(--clr-like-active);
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* ==================================== */
+/* 2. HEADER & LAYOUT */
+/* ==================================== */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--clr-bg-card);
+    border-bottom: 1px solid var(--clr-border);
+    box-shadow: 0 2px 8px var(--clr-shadow);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-left h1 {
+    font-size: 1.5rem;
+    color: var(--clr-primary);
+    font-weight: 700;
+}
+
+.welcome-text {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--clr-text-secondary);
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--clr-bg-main);
+    border-radius: 20px;
+    padding: 5px 15px;
+    border: 1px solid var(--clr-border);
+    max-width: 400px;
+    width: 100%;
+}
+
+#search-input {
+    border: none;
+    background: none;
+    color: var(--clr-text-main);
+    padding: 5px 10px;
+    flex-grow: 1;
+}
+
+#search-input:focus {
+    outline: none;
+}
+
+.search-container i {
+    color: var(--clr-text-secondary);
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    color: var(--clr-text-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.icon-button:hover {
+    background-color: var(--clr-bg-main);
+}
+
+/* Main Layout */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.feed-content {
+    flex-grow: 1;
+    max-width: 100%;
+}
+
+.feed-title {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+/* ==================================== */
+/* 3. CARDS & POSTS */
+/* ==================================== */
+.card {
+    background-color: var(--clr-bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--clr-shadow);
+    margin-bottom: 20px;
+    border: 1px solid var(--clr-border);
+    transition: box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+/* Post Creation */
+.post-create-card h3 {
+    margin-bottom: 15px;
+    color: var(--clr-primary);
+}
+
+#post-form textarea, #post-form input[type="url"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--clr-border);
+    border-radius: 8px;
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    font-family: var(--font-family-main);
+    resize: vertical;
+    transition: border-color var(--transition-speed);
+}
+
+#post-form textarea:focus, #post-form input:focus {
+    border-color: var(--clr-primary);
+    outline: none;
+}
+
+.emoji-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.emoji-option {
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.1s ease;
+}
+
+.emoji-option:hover {
+    background-color: var(--clr-bg-main);
+}
+
+.post-button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--clr-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform 0.1s ease;
+}
+
+.post-button:hover {
+    background-color: var(--clr-primary-hover);
+    transform: translateY(-1px);
+}
+
+/* Post Feed */
+.post-card {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease-out; /* Smooth entry for new posts */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.post-user {
+    font-weight: 700;
+    color: var(--clr-primary);
+    font-size: 1.1rem;
+}
+
+.post-meta {
+    font-size: 0.85rem;
+    color: var(--clr-text-secondary);
+}
+
+.post-text {
+    margin-bottom: 15px;
+    white-space: pre-wrap; /* Preserves whitespace/line breaks */
+}
+
+.post-image {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: var(--clr-bg-main);
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--clr-border);
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.action-button {
+    background: none;
+    border: none;
+    color: var(--clr-text-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-button:hover {
+    background-color: var(--clr-bg-main);
+}
+
+.like-button.liked {
+    color: var(--clr-like-active);
+    font-weight: 600;
+}
+
+.delete-button:hover {
+    color: var(--clr-like-active); /* Red hover for deletion */
+}
+
+.edit-button:hover {
+    color: var(--clr-primary);
+}
+
+/* Reactions */
+.reaction-container {
+    display: flex;
+    gap: 5px;
+    padding: 8px 0;
+    border-radius: 8px;
+    background-color: var(--clr-reaction-bg);
+}
+
+.reaction-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.1s ease, transform 0.1s ease;
+}
+
+.reaction-button:hover {
+    background-color: var(--clr-bg-main);
+}
+
+.reaction-button.active-reaction {
+    background-color: var(--clr-primary);
+    transform: scale(1.1);
+}
+
+.reaction-count {
+    font-size: 0.85rem;
+    color: var(--clr-text-secondary);
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.reaction-summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--clr-text-secondary);
+    border-top: 1px solid var(--clr-border);
+    padding-top: 10px;
+}
+.reaction-summary span:first-child {
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+
+.controls-card h3 {
+    margin-bottom: 15px;
+    color: var(--clr-text-main);
+}
+
+.control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.control-button {
+    padding: 8px 15px;
+    border: 2px solid var(--clr-primary);
+    background-color: transparent;
+    color: var(--clr-primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, transform 0.1s ease;
+}
+
+.control-button.active {
+    background-color: var(--clr-primary);
+    color: white;
+    border-color: var(--clr-primary);
+}
+
+.control-button:hover:not(.active) {
+    background-color: var(--clr-primary-hover);
+    color: white;
+    border-color: var(--clr-primary-hover);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-speed);
+}
+
+.modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    max-width: 500px;
+    width: 90%;
+    transform: translateY(-50px);
+    transition: transform var(--transition-speed), background-color var(--transition-speed);
+}
+
+.modal.visible .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+}
+
+#edit-form textarea, #edit-form input[type="url"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--clr-border);
+    border-radius: 8px;
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    font-family: var(--font-family-main);
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.save-button {
+    width: auto;
+}
+
+.cancel-button {
+    background-color: var(--clr-text-secondary);
+    width: auto;
+}
+
+.cancel-button:hover {
+    background-color: #555;
+}
+
+/* Utility Class */
+.hidden {
+    display: none !important;
+}
+
+.info-message {
+    text-align: center;
+    padding: 40px;
+    color: var(--clr-text-secondary);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+
+@media (max-width: 768px) {
+    /* Header */
+    .sticky-header {
+        flex-wrap: wrap;
+        padding: 10px 15px;
+    }
+    
+    .header-center {
+        order: 3; /* Move search below header elements */
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .header-left h1 {
+        font-size: 1.2rem;
+    }
+
+    .welcome-text {
+        font-size: 0.9rem;
+    }
+
+    /* Main Layout */
+    .container {
+        flex-direction: column;
+        padding: 0 10px;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .post-create-card, .controls-card {
+        margin-top: 10px;
+    }
+    
+    .feed-title {
+        font-size: 1.5rem;
+        margin-top: 10px;
+    }
+
+    /* Buttons */
+    .control-group {
+        justify-content: center;
+    }
+
+    .auth-box {
+        padding: 30px 20px;
+    }
+}
+
+/* Transition for all elements */
+body, .card, input, textarea, button {
+    transition: all var(--transition-speed) ease;
+}
